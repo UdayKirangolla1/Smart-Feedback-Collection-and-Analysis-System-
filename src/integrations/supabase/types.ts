@@ -22,6 +22,7 @@ export type Database = {
           sentiment: string | null
           sentiment_score: number | null
           user_id: string | null
+          category: string | null // Add category field
         }
         Insert: {
           content: string
@@ -30,6 +31,7 @@ export type Database = {
           sentiment?: string | null
           sentiment_score?: number | null
           user_id?: string | null
+          category?: string | null // Add category field
         }
         Update: {
           content?: string
@@ -38,6 +40,7 @@ export type Database = {
           sentiment?: string | null
           sentiment_score?: number | null
           user_id?: string | null
+          category?: string | null // Add category field
         }
         Relationships: []
       }

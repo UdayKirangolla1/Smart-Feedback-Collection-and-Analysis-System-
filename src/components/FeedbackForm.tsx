@@ -335,6 +335,7 @@ interface FeedbackFormProps {
 
 export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
   const [content, setContent] = useState("");
+  const [category, setCategory] = useState<"product" | "services" | "brand_perception">("product");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -445,6 +446,7 @@ export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
         user_id: user?.id || null,
         sentiment: sentimentData.sentiment,
         sentiment_score: sentimentData.score,
+        category: category, // Add category to the insert
       };
 
       console.log("Inserting feedback:", insertObj);
@@ -482,6 +484,8 @@ export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
       });
 
       setContent("");
+      // Reset category to default
+      setCategory("product");
       onSuccess?.();
     } catch (error) {
       console.error("Feedback submission error:", error);
@@ -542,6 +546,44 @@ export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
         className="glass-input min-h-[120px] resize-none text-foreground placeholder:text-muted-foreground"
         maxLength={1000}
       />
+
+      {/* Category Selection */}
+      <div>
+        <label className="text-sm font-medium mb-2 block">Feedback Category</label>
+        <div className="grid grid-cols-3 gap-2">
+          <Button
+            type="button"
+            onClick={() => setCategory("product")}
+            className={`py-2 px-3 rounded text-xs ${category === "product"
+                ? "bg-primary text-primary-foreground"
+                : "bg-input hover:bg-input/80"
+              }`}
+          >
+            Product
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setCategory("services")}
+            className={`py-2 px-3 rounded text-xs ${category === "services"
+                ? "bg-primary text-primary-foreground"
+                : "bg-input hover:bg-input/80"
+              }`}
+          >
+            Services
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setCategory("brand_perception")}
+            className={`py-2 px-3 rounded text-xs ${category === "brand_perception"
+                ? "bg-primary text-primary-foreground"
+                : "bg-input hover:bg-input/80"
+              }`}
+          >
+            Brand Perception
+          </Button>
+        </div>
+      </div>
+
       <div className="flex justify-between items-center">
         <span className="text-sm text-muted-foreground">
           {content.length}/1000 characters

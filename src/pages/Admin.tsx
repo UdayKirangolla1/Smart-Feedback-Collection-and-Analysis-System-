@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Navbar } from "../components/Navbar";
 import { GlassCard } from "../components/Glasscard";
 import { SentimentBadge } from "../components/SentimentBadge";
 import { supabase } from "../integrations/supabase/client";
@@ -38,6 +37,7 @@ interface Feedback {
   sentiment_score: number;
   created_at: string;
   user_id: string | null;
+  category?: string | null; // Add category field
 }
 
 // Define colors for sentiment types
@@ -400,6 +400,12 @@ export default function Admin() {
                         <span className="text-xs text-muted-foreground">
                           {new Date(feedback.created_at).toLocaleString()}
                         </span>
+                        {/* Display category if available */}
+                        {feedback.category && (
+                          <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">
+                            {feedback.category.replace('_', ' ')}
+                          </span>
+                        )}
                       </div>
                       <Button
                         variant="ghost"

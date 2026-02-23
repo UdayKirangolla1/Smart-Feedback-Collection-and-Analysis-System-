@@ -85,6 +85,7 @@ const analyzeSentimentFallback = (text: string) => {
 
 const Index = () => {
   const [feedback, setFeedback] = useState("");
+  const [category, setCategory] = useState<"product" | "services" | "brand_perception">("product");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{
     sentiment: "positive" | "negative" | "neutral";
@@ -181,6 +182,7 @@ const Index = () => {
           user_id: null, // Guest feedback has no user ID
           sentiment: sentimentData.sentiment,
           sentiment_score: sentimentData.score,
+          category: category, // Add category to the insert
         });
 
       if (insertError) throw insertError;
@@ -196,6 +198,8 @@ const Index = () => {
       });
 
       setFeedback("");
+      // Reset category to default
+      setCategory("product");
     } catch (error: any) {
       console.error("Error:", error);
       toast({
@@ -266,6 +270,43 @@ const Index = () => {
                         Minimum 10 characters required
                       </span>
                     )}
+                  </div>
+                </div>
+
+                {/* Category Selection */}
+                <div>
+                  <label className="text-lg font-semibold mb-3 block">Feedback Category</label>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <Button
+                      type="button"
+                      onClick={() => setCategory("product")}
+                      className={`py-3 px-4 rounded-lg transition-all ${category === "product"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-input/50 hover:bg-input"
+                        }`}
+                    >
+                      Product
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={() => setCategory("services")}
+                      className={`py-3 px-4 rounded-lg transition-all ${category === "services"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-input/50 hover:bg-input"
+                        }`}
+                    >
+                      Services
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={() => setCategory("brand_perception")}
+                      className={`py-3 px-4 rounded-lg transition-all ${category === "brand_perception"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-input/50 hover:bg-input"
+                        }`}
+                    >
+                      Brand Perception
+                    </Button>
                   </div>
                 </div>
 

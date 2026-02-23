@@ -15,6 +15,7 @@ export default function UserDashboard() {
   const { toast } = useToast();
   const [session, setSession] = useState<any>(null);
   const [feedback, setFeedback] = useState("");
+  const [category, setCategory] = useState<"product" | "services" | "brand_perception">("product");
   const [feedbacks, setFeedbacks] = useState<any[]>([]);
   const [stats, setStats] = useState({ total: 0, positive: 0, neutral: 0, negative: 0 });
 
@@ -128,6 +129,7 @@ export default function UserDashboard() {
       user_id: session?.user?.id,
       sentiment: sentimentData.sentiment,
       sentiment_score: sentimentData.score,
+      category: category, // Add category to the insert
     });
 
     if (error) {
@@ -136,6 +138,8 @@ export default function UserDashboard() {
     } else {
       toast({ title: "Feedback submitted successfully!" });
       setFeedback("");
+      // Reset category to default
+      setCategory("product");
       fetchFeedbacks();
       fetchFeedbackStats();
     }
@@ -176,6 +180,44 @@ export default function UserDashboard() {
                 Submit New Feedback
               </h2>
             </div>
+
+            {/* Category Selection */}
+            <div className="mb-4">
+              <label className="text-lg font-semibold mb-3 block">Feedback Category</label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <Button
+                  type="button"
+                  onClick={() => setCategory("product")}
+                  className={`py-2 px-3 rounded-lg transition-all text-sm ${category === "product"
+                      ? "bg-indigo-500 text-white"
+                      : "bg-[#120624] hover:bg-[#1a0933]"
+                    }`}
+                >
+                  Product
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => setCategory("services")}
+                  className={`py-2 px-3 rounded-lg transition-all text-sm ${category === "services"
+                      ? "bg-indigo-500 text-white"
+                      : "bg-[#120624] hover:bg-[#1a0933]"
+                    }`}
+                >
+                  Services
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => setCategory("brand_perception")}
+                  className={`py-2 px-3 rounded-lg transition-all text-sm ${category === "brand_perception"
+                      ? "bg-indigo-500 text-white"
+                      : "bg-[#120624] hover:bg-[#1a0933]"
+                    }`}
+                >
+                  Brand Perception
+                </Button>
+              </div>
+            </div>
+
             <Textarea
               placeholder="Share your feedback here... (minimum 10 characters)"
               value={feedback}
